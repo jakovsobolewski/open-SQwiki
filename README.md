@@ -4,7 +4,7 @@
 
 Specs for light vehicles are scattered across maker sites, PDFs and shop pages, in different units and with different names. Open SQwiki puts them in one place, in one format, with a link to where every number comes from. Anyone can use it, and anyone can add to it.
 
-It is the open core of [SQwiki](https://sqwiki.com), the marketplace and wiki for light means of transport (LMT).
+It is the open core of [SQwiki.com](https://sqwiki.com), the marketplace and wiki for light means of transport (LMT).
 
 ## Two databases
 
