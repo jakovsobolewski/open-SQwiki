@@ -1,0 +1,2 @@
+store_id,model_id,variant_id,price,currency,condition,url,seen_at
+example-store,example-bikes-city-500-2026,grey-m,2299,EUR,new,https://example-store.ee/city-500,2026-12-08

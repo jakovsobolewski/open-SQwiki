@@ -1,0 +1,28 @@
+{
+  "brand": "Example Bikes",
+  "name": "City 500",
+  "year": 2026,
+  "type": "ebike",
+  "powertrain": "electric",
+  "rrp_eur": 2499,
+  "url": "https://example.com/city-500",
+  "source": "https://example.com/city-500/specs",
+  "specs": {
+    "subType": "city",
+    "weightKg": 24.5,
+    "motorW": 250,
+    "motorPosition": "mid",
+    "batteryWh": 500,
+    "rangeKm": { "value": 90, "source": "https://example.com/city-500/range-test" },
+    "topSpeedKmh": 25,
+    "wheelSizeIn": 28,
+    "brakes": "hydraulic-disc",
+    "gearing": "hub",
+    "legalClass": "epac-25",
+    "removableBattery": true
+  },
+  "variants": [
+    { "id": "grey-m", "colour": "grey", "frame_size": "M" },
+    { "id": "grey-l", "colour": "grey", "frame_size": "L", "weight_kg": 25.1 }
+  ]
+}

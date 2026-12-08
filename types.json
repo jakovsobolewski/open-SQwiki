@@ -1,0 +1,387 @@
+{
+  "$comment": "Spec templates per type, the same as SQwiki (sqwiki.com). A model may have the 'common' specs, the 'electric' ones when it has a motor, and its type's own 'specs'. 'fields' says each spec's kind, unit and allowed values.",
+  "common": [
+    "weightKg",
+    "riderHeightMinCm",
+    "riderHeightMaxCm",
+    "subType"
+  ],
+  "electric": [
+    "motorW",
+    "motorPosition",
+    "batteryWh",
+    "rangeKm",
+    "topSpeedKmh",
+    "removableBattery"
+  ],
+  "types": [
+    {
+      "id": "bike",
+      "label": "Bike",
+      "alwaysElectric": false,
+      "subTypes": [
+        "city",
+        "trekking",
+        "mountain",
+        "road",
+        "gravel",
+        "folding",
+        "fatbike",
+        "low-frame",
+        "kids"
+      ],
+      "specs": [
+        "wheelSizeIn",
+        "brakes",
+        "gearing"
+      ]
+    },
+    {
+      "id": "ebike",
+      "label": "E-bike",
+      "alwaysElectric": true,
+      "subTypes": [
+        "city",
+        "trekking",
+        "mountain",
+        "road",
+        "gravel",
+        "folding",
+        "fatbike",
+        "low-frame"
+      ],
+      "specs": [
+        "wheelSizeIn",
+        "brakes",
+        "gearing",
+        "legalClass"
+      ]
+    },
+    {
+      "id": "cargo",
+      "label": "Cargo bike",
+      "alwaysElectric": false,
+      "subTypes": [
+        "front-box",
+        "longtail",
+        "midtail",
+        "three-wheel"
+      ],
+      "specs": [
+        "payloadKg",
+        "wheelCount",
+        "childSeats",
+        "brakes"
+      ]
+    },
+    {
+      "id": "kick-scooter",
+      "label": "Kick scooter",
+      "alwaysElectric": false,
+      "subTypes": [
+        "commuter",
+        "performance",
+        "lightweight",
+        "off-road",
+        "kids"
+      ],
+      "specs": [
+        "wheelSizeIn",
+        "tyreType",
+        "brakes",
+        "foldable",
+        "maxRiderKg"
+      ]
+    },
+    {
+      "id": "moped",
+      "label": "Moped",
+      "alwaysElectric": true,
+      "subTypes": [
+        "step-through",
+        "sport",
+        "cargo"
+      ],
+      "specs": [
+        "wheelSizeIn",
+        "brakes",
+        "legalClass",
+        "maxRiderKg"
+      ]
+    },
+    {
+      "id": "skateboard",
+      "label": "Skateboard",
+      "alwaysElectric": false,
+      "subTypes": [
+        "longboard",
+        "shortboard",
+        "mountainboard"
+      ],
+      "specs": [
+        "deckLengthCm",
+        "wheelDiameterMm",
+        "driveType"
+      ]
+    },
+    {
+      "id": "unicycle",
+      "label": "Electric unicycle",
+      "alwaysElectric": true,
+      "subTypes": [],
+      "specs": [
+        "wheelSizeIn",
+        "tyreType",
+        "maxRiderKg"
+      ]
+    },
+    {
+      "id": "mobility",
+      "label": "Mobility scooter",
+      "alwaysElectric": true,
+      "subTypes": [
+        "compact",
+        "3-wheel",
+        "4-wheel"
+      ],
+      "specs": [
+        "wheelCount",
+        "foldable",
+        "maxRiderKg"
+      ]
+    },
+    {
+      "id": "wheelchair",
+      "label": "Wheelchair",
+      "alwaysElectric": false,
+      "subTypes": [
+        "manual",
+        "power",
+        "power-add-on"
+      ],
+      "specs": [
+        "wheelCount",
+        "foldable",
+        "maxRiderKg"
+      ]
+    }
+  ],
+  "fields": [
+    {
+      "key": "weightKg",
+      "label": "Weight",
+      "kind": "number",
+      "unit": "kg",
+      "min": 1,
+      "max": 500,
+      "hint": "including the battery"
+    },
+    {
+      "key": "motorW",
+      "label": "Motor power",
+      "kind": "number",
+      "unit": "W",
+      "min": 1,
+      "max": 20000,
+      "integer": true,
+      "hint": "nominal (rated) power, not peak"
+    },
+    {
+      "key": "batteryWh",
+      "label": "Battery",
+      "kind": "number",
+      "unit": "Wh",
+      "min": 1,
+      "max": 10000,
+      "integer": true,
+      "hint": "capacity in Wh (V × Ah)"
+    },
+    {
+      "key": "rangeKm",
+      "label": "Range",
+      "kind": "number",
+      "unit": "km",
+      "min": 1,
+      "max": 1000,
+      "hint": "the maker’s typical range"
+    },
+    {
+      "key": "topSpeedKmh",
+      "label": "Top speed",
+      "kind": "number",
+      "unit": "km/h",
+      "min": 1,
+      "max": 150
+    },
+    {
+      "key": "subType",
+      "label": "Frame / sub-type",
+      "kind": "choice",
+      "hint": "the kind of frame or body, from the options for its type"
+    },
+    {
+      "key": "riderHeightMinCm",
+      "label": "Rider height from",
+      "kind": "number",
+      "unit": "cm",
+      "min": 80,
+      "max": 220,
+      "integer": true,
+      "hint": "shortest rider the maker says fits"
+    },
+    {
+      "key": "riderHeightMaxCm",
+      "label": "Rider height to",
+      "kind": "number",
+      "unit": "cm",
+      "min": 80,
+      "max": 230,
+      "integer": true,
+      "hint": "tallest rider the maker says fits"
+    },
+    {
+      "key": "motorPosition",
+      "label": "Motor position",
+      "kind": "choice",
+      "options": [
+        "front-hub",
+        "rear-hub",
+        "mid",
+        "dual-hub",
+        "in-wheel",
+        "other"
+      ]
+    },
+    {
+      "key": "wheelSizeIn",
+      "label": "Wheel size",
+      "kind": "number",
+      "unit": "in",
+      "min": 3,
+      "max": 30,
+      "hint": "rim or tyre diameter in inches (700c = 28)"
+    },
+    {
+      "key": "brakes",
+      "label": "Brakes",
+      "kind": "choice",
+      "options": [
+        "hydraulic-disc",
+        "mechanical-disc",
+        "rim",
+        "roller",
+        "coaster",
+        "drum",
+        "foot",
+        "electronic"
+      ]
+    },
+    {
+      "key": "gearing",
+      "label": "Gearing",
+      "kind": "choice",
+      "options": [
+        "single",
+        "hub",
+        "derailleur",
+        "cvt"
+      ]
+    },
+    {
+      "key": "legalClass",
+      "label": "Legal class",
+      "kind": "choice",
+      "hint": "only from the maker’s stated class or its assist speed and motor power",
+      "options": [
+        "epac-25",
+        "speed-45",
+        "l1e",
+        "l3e",
+        "none"
+      ]
+    },
+    {
+      "key": "payloadKg",
+      "label": "Payload",
+      "kind": "number",
+      "unit": "kg",
+      "min": 1,
+      "max": 500,
+      "hint": "cargo load the maker allows, not counting the rider"
+    },
+    {
+      "key": "wheelCount",
+      "label": "Wheels",
+      "kind": "number",
+      "min": 1,
+      "max": 4,
+      "integer": true
+    },
+    {
+      "key": "childSeats",
+      "label": "Child seats",
+      "kind": "number",
+      "min": 0,
+      "max": 6,
+      "integer": true,
+      "hint": "children it can carry with the maker’s seats"
+    },
+    {
+      "key": "tyreType",
+      "label": "Tyres",
+      "kind": "choice",
+      "options": [
+        "pneumatic",
+        "tubeless",
+        "solid",
+        "honeycomb"
+      ]
+    },
+    {
+      "key": "foldable",
+      "label": "Foldable",
+      "kind": "bool"
+    },
+    {
+      "key": "removableBattery",
+      "label": "Removable battery",
+      "kind": "bool",
+      "hint": "the battery comes out to charge indoors, per the maker"
+    },
+    {
+      "key": "maxRiderKg",
+      "label": "Max rider weight",
+      "kind": "number",
+      "unit": "kg",
+      "min": 20,
+      "max": 300
+    },
+    {
+      "key": "deckLengthCm",
+      "label": "Deck length",
+      "kind": "number",
+      "unit": "cm",
+      "min": 30,
+      "max": 150
+    },
+    {
+      "key": "wheelDiameterMm",
+      "label": "Wheel diameter",
+      "kind": "number",
+      "unit": "mm",
+      "min": 40,
+      "max": 300
+    },
+    {
+      "key": "driveType",
+      "label": "Drive",
+      "kind": "choice",
+      "options": [
+        "hub",
+        "belt",
+        "gear",
+        "none"
+      ]
+    }
+  ]
+}
